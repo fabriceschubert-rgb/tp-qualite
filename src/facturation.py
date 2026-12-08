@@ -4,10 +4,12 @@
 
 
 def calcul_facture(l, t, c=None):
+    if l==[]:
+        raise ValueError
     s = 0
     for x in l:
         s = s + x[1] * x[2]
-    if s > 100:
+    if s >= 100:
         if s > 500:
             s = s * 0.90
         else:
@@ -37,7 +39,7 @@ def resume_facture(l, t, c=None):
     for x in l:
         s = s + x[1] * x[2]
     r = 0
-    if s > 100:
+    if s >= 100:
         if s > 500:
             r = 10
         else:
